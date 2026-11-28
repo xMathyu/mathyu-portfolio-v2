@@ -4,9 +4,10 @@ import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { FiCheck, FiPause, FiZap } from "react-icons/fi";
 import { gsap, useGSAP, ScrollTrigger, PIN_OK } from "@/app/lib/gsap";
-import { VIDEOS } from "@/app/lib/videos";
+import { FILMS, VIDEOS } from "@/app/lib/videos";
 import SectionHeading from "../ui/SectionHeading";
 import ScrubVideo from "../ui/ScrubVideo";
+import FilmPlayer from "../ui/FilmPlayer";
 import TechIcon from "../TechIcon";
 
 const STEPS = ["ingest", "transcribe", "understand"] as const;
@@ -300,6 +301,16 @@ export default function CaseStudySection() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* The real product, after the illustrative walkthrough */}
+      <div className="container-x pb-28 pt-12 sm:pb-36 sm:pt-20">
+        <FilmPlayer
+          clip={FILMS.sinfonia}
+          title={t("film.title")}
+          meta={t("film.meta")}
+          playLabel={t("film.play")}
+        />
       </div>
     </section>
   );

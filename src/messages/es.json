@@ -138,6 +138,11 @@
     "intro": "Como AI Tech Lead en Entel, lidero el equipo detrás de SinfonIA: una plataforma de speech-to-text y analítica que ayuda a los agentes de call center a mejorar, conversación tras conversación.",
     "live": "En vivo",
     "illustrative": "Interfaz ilustrativa",
+    "film": {
+      "meta": "Video del producto · 1:52",
+      "title": "SinfonIA en dos minutos",
+      "play": "Reproducir"
+    },
     "reel": {
       "l1": "Cada llamada.",
       "l2": "Cada palabra.",
@@ -277,18 +282,22 @@
   "Projects": {
     "eyebrow": "Proyectos seleccionados",
     "title": "Cosas que he <em>construido</em>.",
-    "intro": "Productos y trabajo para clientes — desde e-commerce y finanzas con IA hasta apps nativas de iOS.",
+    "intro": "Productos y trabajo para clientes — desde e-commerce y APIs para desarrolladores hasta finanzas con IA y apps nativas de iOS.",
     "visit": "Ver",
     "items": {
       "twenty": {
         "category": "E-commerce",
         "description": "Tienda online para TWENTY, marca de moda urbana de Gamarra — catálogo, promociones, carrito y rastreo de pedidos."
       },
+      "apis": {
+        "category": "SaaS · APIs",
+        "description": "APIs de envíos y facturación para ecommerce en Perú: Shalom, Olva y SUNAT con una sola cuenta y un solo panel, planes por API y pagos con Yape o Plin."
+      },
       "monyx": {
         "category": "IA · Web app",
         "description": "App de finanzas personales con IA para registrar gastos y mantenerte dentro del presupuesto."
       },
-      "calarm": {
+      "calarmi": {
         "category": "App iOS · IA",
         "description": "Alarmas inteligentes para iOS con IA en el dispositivo (Apple Intelligence y Foundation Models). Suenan incluso con el iPhone en silencio o en modo Concentración."
       },

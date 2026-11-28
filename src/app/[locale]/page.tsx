@@ -24,7 +24,7 @@ export default function LandingPage() {
   return (
     <>
       <main className="flex flex-col">
-        <div data-scene="particles">
+        <div data-scene="stars">
           <HeroSection />
         </div>
         <AboutSection />

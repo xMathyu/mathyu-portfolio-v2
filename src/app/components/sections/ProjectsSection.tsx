@@ -19,13 +19,20 @@ const projects = [
     glow: "#facc15",
   },
   {
-    key: "calarm",
-    title: "Calarm",
-    image: "/images/calarm.png",
-    url: "https://apps.apple.com/pe/app/calarm-smart-alarms/id6772419323?l=en-GB",
+    key: "apis",
+    title: "Mathyu's APIs",
+    image: "/images/apis.jpg",
+    url: "https://apis.mathyusolutions.com/",
+    tags: ["NestJS", "Next.js", "PostgreSQL", "GCP"],
+    glow: "#6366f1",
+  },
+  {
+    key: "calarmi",
+    title: "Calarmi",
+    image: "/images/calarmi.jpg",
+    url: "https://calarmi.mathyusolutions.com/",
     tags: ["iOS", "Swift", "Apple Intelligence", "Foundation Models"],
     glow: "#ff7a1a",
-    portrait: true,
   },
   {
     key: "selvatici",
@@ -275,11 +282,7 @@ export default function ProjectsSection() {
                   alt={project.title}
                   fill
                   sizes="(min-width: 1024px) 75vw, 100vw"
-                  className={`transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
-                    "portrait" in project
-                      ? "object-cover object-top sm:object-contain sm:object-right-top"
-                      : "object-cover object-left-top"
-                  }`}
+                  className="object-cover object-left-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 />
                 {/* Screen recording of the live site plays over the screenshot while in view */}
                 {PROJECT_VIDEOS[project.key] && (
@@ -289,14 +292,7 @@ export default function ProjectsSection() {
                   />
                 )}
               </div>
-              <div
-                className={`absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black to-transparent sm:block ${
-                  // Portrait screenshots sit behind the copy on tablets, so darken them more
-                  "portrait" in project
-                    ? "h-full via-black/85 lg:h-3/4 lg:via-black/70"
-                    : "h-3/4 via-black/70"
-                }`}
-              />
+              <div className="absolute inset-x-0 bottom-0 hidden h-3/4 bg-gradient-to-t from-black via-black/70 to-transparent sm:block" />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-1/2 rounded-full opacity-0 blur-[90px] transition-opacity duration-700 group-hover:opacity-60"
