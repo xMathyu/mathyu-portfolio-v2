@@ -101,7 +101,7 @@ export default function AboutSection() {
   );
 
   return (
-    <section ref={root} id="about" data-scene="particles" className="relative py-28 sm:py-40">
+    <section ref={root} id="about" data-scene="stars" className="relative py-28 sm:py-40">
       <div className="container-x relative">
         <span className="eyebrow">{t("eyebrow")}</span>
         <p

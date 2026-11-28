@@ -138,6 +138,11 @@
     "intro": "As AI Tech Lead at Entel, I lead the team behind SinfonIA: a speech-to-text and analytics platform that helps call-center agents improve, one conversation at a time.",
     "live": "Live",
     "illustrative": "Illustrative interface",
+    "film": {
+      "meta": "Product film · 1:52 · in Spanish",
+      "title": "SinfonIA in two minutes",
+      "play": "Play"
+    },
     "reel": {
       "l1": "Every call.",
       "l2": "Every word.",
@@ -277,18 +282,22 @@
   "Projects": {
     "eyebrow": "Selected projects",
     "title": "Things I've <em>built</em>.",
-    "intro": "Products and client work — from e-commerce and AI-powered finance to native iOS apps.",
+    "intro": "Products and client work — from e-commerce and developer APIs to AI-powered finance and native iOS apps.",
     "visit": "Visit",
     "items": {
       "twenty": {
         "category": "E-commerce",
         "description": "Online store for TWENTY, a streetwear brand from Gamarra in Lima — catalog, promos, cart and order tracking."
       },
+      "apis": {
+        "category": "SaaS · APIs",
+        "description": "Shipping and invoicing APIs for e-commerce in Peru: Shalom, Olva and SUNAT under one account and one dashboard, with pay-per-API plans and Yape or Plin payments."
+      },
       "monyx": {
         "category": "AI · Web app",
         "description": "An AI-powered personal finance app to track expenses and stay on budget."
       },
-      "calarm": {
+      "calarmi": {
         "category": "iOS app · AI",
         "description": "Smart iOS alarms with on-device AI (Apple Intelligence + Foundation Models). They ring even when your iPhone is silent or in Focus mode."
       },

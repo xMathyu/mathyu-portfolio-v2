@@ -9,7 +9,7 @@
 // stock/showreel        ← 3909   "Person in the dark with a colored lights background"
 // stock/warp-scrub      ← 3910   "Person in the dark observing a lights image"
 // stock/sinfonia-scrub  ← 42038  "Driving through a night city"
-// stock/manifesto       ← 4407   "White particles moving on black background"
+// stock/manifesto       ← 30052  "Stars and galaxies in space through apparent auroras"
 // stock/stack-frontend  ← 1728   "Software developer working on code screen close up"
 // stock/stack-backend   ← 41648  "Programming codes close up on a screen"
 // stock/stack-cloud     ← 40102  "Panorama from the window of an airplane at dusk"
@@ -72,10 +72,18 @@ const recording = (name: string): VideoClip => ({
 
 export const PROJECT_VIDEOS: Partial<Record<string, VideoClip>> = {
   twenty: recording("twenty"),
+  apis: recording("apis"),
+  calarmi: recording("calarmi"),
   selvatici: recording("selvatici"),
   famengchuen: recording("famengchuen"),
   parco: recording("parco"),
 };
+
+// Product films with sound, played on demand (FilmPlayer). Re-encoded for the
+// web: H.264 1080p + AAC 128k, faststart, so playback starts while it streams.
+export const FILMS = {
+  sinfonia: clip("films/sinfonia"),
+} as const;
 
 /**
  * Shots for the page-wide film stage (FilmStage). Sections opt in with
@@ -88,7 +96,7 @@ export interface Scene {
 }
 
 export const SCENES = {
-  particles: { clip: VIDEOS.manifesto, level: 0.55 },
+  stars: { clip: VIDEOS.manifesto, level: 0.55 },
   city: { clip: VIDEOS.stats.companies, level: 0.45 },
   calls: { clip: VIDEOS.stats.calls, level: 0.5 },
   code: { clip: VIDEOS.stack.backend, level: 0.5 },
