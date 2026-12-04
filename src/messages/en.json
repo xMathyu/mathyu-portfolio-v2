@@ -391,7 +391,13 @@
   "Footer": {
     "rights": "© {year} Mathyu Cardozo. All rights reserved.",
     "localTime": "Local time in Peru",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "products": "My products",
+    "productLinks": {
+      "shalom": "Shalom API",
+      "olva": "Olva API",
+      "sunat": "SUNAT API"
+    }
   },
   "Hud": {
     "chapters": {

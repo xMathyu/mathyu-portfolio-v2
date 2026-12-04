@@ -7,6 +7,14 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiArrowUp } from "react-icons/fi";
 import { gsap, useGSAP, SplitText, MOTION_OK } from "@/app/lib/gsap";
 
+// My own products, each on its own subdomain. Linked here with the name people search for
+// ("API de Olva", "API de Shalom") so Google finds the young subdomains from this site.
+const PRODUCTS = [
+  { key: "shalom", href: "https://shalom.mathyusolutions.com/" },
+  { key: "olva", href: "https://olva.mathyusolutions.com/" },
+  { key: "sunat", href: "https://sunat.mathyusolutions.com/" },
+] as const;
+
 function useLimaTime() {
   const [time, setTime] = useState<string | null>(null);
 
@@ -95,6 +103,17 @@ export default function Footer() {
       </div>
 
       <div className="container-x mt-16">
+        <nav
+          aria-label={t("products")}
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.06] py-6 text-sm"
+        >
+          <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-subtle">{t("products")}</span>
+          {PRODUCTS.map((p) => (
+            <a key={p.key} href={p.href} target="_blank" rel="noopener" className="text-muted transition-colors hover:text-fg">
+              {t(`productLinks.${p.key}`)}
+            </a>
+          ))}
+        </nav>
         <p className="border-t border-white/[0.06] py-6 text-sm text-subtle">
           {t("rights", { year: new Date().getFullYear() })}
         </p>
