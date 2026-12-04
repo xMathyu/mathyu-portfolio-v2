@@ -391,7 +391,13 @@
   "Footer": {
     "rights": "© {year} Mathyu Cardozo. Todos los derechos reservados.",
     "localTime": "Hora local en Perú",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "products": "Mis productos",
+    "productLinks": {
+      "shalom": "API de Shalom",
+      "olva": "API de Olva",
+      "sunat": "API de SUNAT"
+    }
   },
   "Hud": {
     "chapters": {
