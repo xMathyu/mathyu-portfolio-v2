@@ -17,7 +17,8 @@
       "projects": "Proyectos",
       "contact": "Contacto"
     },
-    "hire": "Contrátame",
+    "book": "Agendar reunión",
+    "bookShort": "Agendar",
     "menu": "Menú",
     "close": "Cerrar",
     "language": "Idioma"
@@ -26,7 +27,7 @@
     "available": "Disponible para nuevas oportunidades",
     "role": "Senior Full-Stack Engineer · AI Tech Lead",
     "lead": "Diseño, construyo y escalo productos de punta a punta — desde frontends pulidos en Next.js hasta <b>pipelines de IA serverless que procesan cientos de miles de llamadas al día.</b>",
-    "ctaPrimary": "Contrátame",
+    "ctaPrimary": "Agenda una reunión",
     "ctaSecondary": "Descargar CV",
     "location": "Desde Perú · UTC−5",
     "remote": "Listo para remoto · Inglés y español",
@@ -370,23 +371,21 @@
   "Contact": {
     "eyebrow": "Contacto",
     "title": "Construyamos algo <em>grande</em> juntos.",
-    "body": "Estoy abierto a roles senior y de liderazgo técnico — remotos o híbridos — y a proyectos freelance seleccionados. Cuéntame sobre tu equipo y lo que están construyendo.",
+    "body": "Estoy abierto a roles senior y de liderazgo técnico — remotos o híbridos — y a proyectos freelance seleccionados. Elige un horario en el calendario y conversamos sobre tu equipo y lo que están construyendo.",
     "reach": "O encuéntrame en",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "cv": "Descargar CV",
-    "formTitle": "Envíame un mensaje",
-    "email": "Correo",
-    "emailPlaceholder": "tu@empresa.com",
-    "phone": "Teléfono (opcional)",
-    "phonePlaceholder": "+51 999 999 999",
-    "message": "Mensaje",
-    "messagePlaceholder": "Cuéntame sobre el rol o proyecto…",
-    "submit": "Enviar mensaje",
-    "sending": "Enviando…",
-    "toastSuccess": "¡Mensaje enviado! Gracias por contactarme.",
-    "toastError": "Hubo un error al enviar el mensaje.",
+    "calendarTitle": "Elige día y hora",
     "band": "Contrátame"
+  },
+  "Booking": {
+    "title": "Elige día y hora",
+    "note": "Es por videollamada y la confirmación te llega al correo.",
+    "loading": "Cargando el calendario…",
+    "failed": "El calendario no cargó aquí. Ábrelo con el enlace de abajo.",
+    "open": "Abrir el calendario en otra pestaña",
+    "close": "Cerrar"
   },
   "Footer": {
     "rights": "© {year} Mathyu Cardozo. Todos los derechos reservados.",

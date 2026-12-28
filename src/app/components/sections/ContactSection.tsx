@@ -1,14 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
-import emailjs from "@emailjs/browser";
+import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cvHref } from "@/app/lib/cv";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FiArrowUpRight, FiDownload, FiSend } from "react-icons/fi";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { gsap, useGSAP, SplitText, MOTION_OK } from "@/app/lib/gsap";
-import Magnetic from "../ui/Magnetic";
+import Calendar from "../ui/Calendar";
 
 const links = [
   { key: "linkedin", href: "https://www.linkedin.com/in/mathyu-cardozo-7325a51b5/", icon: FaLinkedin },
@@ -20,7 +18,6 @@ export default function ContactSection() {
   const t = useTranslations("Contact");
   const locale = useLocale();
   const root = useRef<HTMLElement>(null);
-  const [sending, setSending] = useState(false);
 
   useGSAP(
     () => {
@@ -83,44 +80,12 @@ export default function ContactSection() {
     { scope: root },
   );
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setSending(true);
-    try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        form,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
-      );
-      toast.success(t("toastSuccess"));
-      form.reset();
-    } catch (error) {
-      console.error(error);
-      toast.error(t("toastError"));
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <section ref={root} id="contact" data-scene="bokeh" className="relative overflow-hidden py-28 sm:py-40">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-72 left-1/2 h-[520px] w-[90%] max-w-5xl -translate-x-1/2 rounded-full opacity-25 blur-[140px]"
         style={{ background: "linear-gradient(90deg,#0894ff,#c959dd,#ff2e54,#ff9004)" }}
-      />
-      <Toaster
-        position="bottom-center"
-        toastOptions={{
-          style: {
-            background: "#111114",
-            color: "#f5f5f7",
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: "9999px",
-          },
-        }}
       />
 
       <div aria-hidden="true" className="pointer-events-none relative mb-16 overflow-hidden sm:mb-24">
@@ -180,53 +145,12 @@ export default function ContactSection() {
         </div>
 
         <div data-contact-fade className="lg:col-span-5 lg:pt-24">
-          <form
-            onSubmit={handleSubmit}
-            className="card flex flex-col gap-5 bg-surface/80 p-6 backdrop-blur-xl sm:p-8"
-          >
-            <h3 className="text-xl font-semibold tracking-[-0.02em] text-fg">{t("formTitle")}</h3>
-            <label className="flex flex-col gap-2">
-              <span className="text-sm text-muted">{t("email")}</span>
-              <input
-                type="email"
-                name="user_email"
-                placeholder={t("emailPlaceholder")}
-                required
-                autoComplete="email"
-                className="field"
-              />
-            </label>
-            <label className="flex flex-col gap-2">
-              <span className="text-sm text-muted">{t("phone")}</span>
-              <input
-                type="tel"
-                name="user_phone"
-                placeholder={t("phonePlaceholder")}
-                autoComplete="tel"
-                className="field"
-              />
-            </label>
-            <label className="flex flex-col gap-2">
-              <span className="text-sm text-muted">{t("message")}</span>
-              <textarea
-                name="message"
-                placeholder={t("messagePlaceholder")}
-                rows={5}
-                required
-                className="field resize-none"
-              />
-            </label>
-            <Magnetic strength={0.15} className="mt-2 w-full">
-              <button
-                type="submit"
-                disabled={sending}
-                className="btn-primary w-full justify-center disabled:cursor-wait disabled:opacity-60"
-              >
-                {sending ? t("sending") : t("submit")}
-                <FiSend className="h-4 w-4" />
-              </button>
-            </Magnetic>
-          </form>
+          <div className="card bg-surface/80 backdrop-blur-xl">
+            <h3 className="px-6 py-5 text-xl font-semibold tracking-[-0.02em] text-fg sm:px-8">
+              {t("calendarTitle")}
+            </h3>
+            <Calendar source="contact" className="h-[700px]" />
+          </div>
         </div>
       </div>
     </section>

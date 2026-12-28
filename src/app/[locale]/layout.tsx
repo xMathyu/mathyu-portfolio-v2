@@ -15,6 +15,7 @@ import ChapterHud from "../components/ui/ChapterHud";
 import ScrollFx from "../components/ui/ScrollFx";
 import SmoothScroll from "../components/providers/SmoothScroll";
 import { IntroProvider } from "../components/providers/IntroProvider";
+import { BookingProvider } from "../components/providers/BookingProvider";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -113,8 +114,10 @@ export default async function LocaleLayout({
             <SmoothScroll>
               <Preloader />
               <ScrollProgress />
-              <NavBar />
-              {children}
+              <BookingProvider>
+                <NavBar />
+                {children}
+              </BookingProvider>
               <ChapterHud />
               <ScrollFx />
               <Cursor />

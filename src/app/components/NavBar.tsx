@@ -7,6 +7,7 @@ import { useRouter, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { gsap, useGSAP, ScrollTrigger } from "@/app/lib/gsap";
 import { useIntro } from "./providers/IntroProvider";
+import { useBookButton } from "./providers/BookingProvider";
 
 const SECTIONS = ["about", "work", "experience", "skills", "projects", "contact"] as const;
 
@@ -51,6 +52,7 @@ export function NavBar() {
   const pathname = usePathname();
   const lenis = useLenis();
   const { introDone } = useIntro();
+  const book = useBookButton("nav");
 
   const header = useRef<HTMLElement>(null);
   const pill = useRef<HTMLDivElement>(null);
@@ -187,12 +189,13 @@ export function NavBar() {
             <div className="hidden sm:block">
               <LocaleSwitch locale={locale} onChange={changeLocale} label={t("language")} />
             </div>
-            <a
-              href="#contact"
-              className="hidden h-9 items-center rounded-full bg-fg px-4 text-[13px] font-medium text-ink transition-colors hover:bg-white sm:inline-flex"
+            <button
+              {...book}
+              className="inline-flex h-9 items-center rounded-full bg-fg px-4 text-[13px] font-medium text-ink transition-colors hover:bg-white"
             >
-              {t("hire")}
-            </a>
+              <span className="sm:hidden">{t("bookShort")}</span>
+              <span className="hidden sm:inline">{t("book")}</span>
+            </button>
             <button
               type="button"
               onClick={() => setOpen((prev) => !prev)}
@@ -241,14 +244,17 @@ export function NavBar() {
         </nav>
         <div data-menu-foot className="flex items-center justify-between gap-4">
           <LocaleSwitch locale={locale} onChange={changeLocale} label={t("language")} />
-          <a
-            href="#contact"
-            onClick={(e) => goTo(e, "#contact")}
+          <button
+            {...book}
+            onClick={() => {
+              setOpen(false);
+              book.onClick();
+            }}
             tabIndex={open ? 0 : -1}
             className="btn-primary"
           >
-            {t("hire")}
-          </a>
+            {t("book")}
+          </button>
         </div>
       </div>
     </>

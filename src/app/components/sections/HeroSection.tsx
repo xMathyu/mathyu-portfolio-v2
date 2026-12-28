@@ -7,6 +7,7 @@ import { cvHref } from "@/app/lib/cv";
 import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { gsap, useGSAP, ScrollTrigger, SplitText, MOTION_OK, FINE_POINTER } from "@/app/lib/gsap";
 import { useIntro } from "../providers/IntroProvider";
+import { useBookButton } from "../providers/BookingProvider";
 import Magnetic from "../ui/Magnetic";
 
 const HeroOrb = dynamic(() => import("../three/HeroOrb"), { ssr: false });
@@ -15,6 +16,7 @@ export default function HeroSection() {
   const t = useTranslations("Hero");
   const locale = useLocale();
   const { introDone } = useIntro();
+  const book = useBookButton("hero");
   const root = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const intro = useRef<gsap.core.Timeline | null>(null);
@@ -191,10 +193,10 @@ export default function HeroSection() {
           </p>
           <div data-hero-fade className="flex flex-wrap items-center gap-3">
             <Magnetic>
-              <a href="#contact" className="btn-primary">
+              <button {...book} className="btn-primary">
                 {t("ctaPrimary")}
                 <FiArrowUpRight className="h-4 w-4" />
-              </a>
+              </button>
             </Magnetic>
             <a
               href={cvHref(locale)}

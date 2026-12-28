@@ -17,7 +17,8 @@
       "projects": "Projects",
       "contact": "Contact"
     },
-    "hire": "Hire me",
+    "book": "Book a meeting",
+    "bookShort": "Book",
     "menu": "Menu",
     "close": "Close",
     "language": "Language"
@@ -26,7 +27,7 @@
     "available": "Available for new opportunities",
     "role": "Senior Full-Stack Engineer · AI Tech Lead",
     "lead": "I design, build and scale products end-to-end — from polished Next.js frontends to <b>serverless AI pipelines that process hundreds of thousands of calls a day.</b>",
-    "ctaPrimary": "Hire me",
+    "ctaPrimary": "Book a meeting",
     "ctaSecondary": "Download CV",
     "location": "Based in Peru · UTC−5",
     "remote": "Remote-ready · English & Spanish",
@@ -370,23 +371,21 @@
   "Contact": {
     "eyebrow": "Contact",
     "title": "Let's build something <em>great</em> together.",
-    "body": "I'm open to senior and lead engineering roles — remote or hybrid — and to select freelance projects. Tell me about your team and what you're building.",
+    "body": "I'm open to senior and lead engineering roles — remote or hybrid — and to select freelance projects. Pick a time in the calendar and let's talk about your team and what you're building.",
     "reach": "Or find me on",
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "cv": "Download CV",
-    "formTitle": "Send me a message",
-    "email": "Email",
-    "emailPlaceholder": "you@company.com",
-    "phone": "Phone (optional)",
-    "phonePlaceholder": "+1 555 000 0000",
-    "message": "Message",
-    "messagePlaceholder": "Tell me about the role or project…",
-    "submit": "Send message",
-    "sending": "Sending…",
-    "toastSuccess": "Message sent! Thank you for reaching out.",
-    "toastError": "There was an error sending your message.",
+    "calendarTitle": "Pick a day and time",
     "band": "Hire me"
+  },
+  "Booking": {
+    "title": "Pick a day and time",
+    "note": "It is a video call, and the confirmation goes to your email.",
+    "loading": "Loading the calendar…",
+    "failed": "The calendar did not load here. Open it with the link below.",
+    "open": "Open the calendar in a new tab",
+    "close": "Close"
   },
   "Footer": {
     "rights": "© {year} Mathyu Cardozo. All rights reserved.",

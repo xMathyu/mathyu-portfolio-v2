@@ -99,10 +99,6 @@ h3 em,
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-muted;
   }
-
-  .field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-[15px] text-fg placeholder:text-subtle transition-colors duration-300 focus:border-ai-blue/60 focus:bg-white/[0.05] focus:outline-none;
-  }
 }
 
 @layer utilities {
