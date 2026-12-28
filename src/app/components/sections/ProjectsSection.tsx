@@ -38,7 +38,7 @@ const projects = [
     key: "selvatici",
     title: "I Selvatici",
     image: "/images/selvatici-gallery.jpg",
-    url: "https://selvatici.vercel.app/",
+    url: "https://selvatici.mathyusolutions.com/",
     tags: ["Next.js", "React", "Tailwind", "i18n"],
     glow: "#fb923c",
   },
