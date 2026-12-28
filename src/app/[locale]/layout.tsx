@@ -122,7 +122,7 @@ export default async function LocaleLayout({
           </IntroProvider>
         </NextIntlClientProvider>
         <div className="grain" aria-hidden="true" />
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
