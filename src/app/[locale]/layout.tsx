@@ -79,7 +79,12 @@ const personJsonLd = {
   "@type": "Person",
   name: "Mathyu Cardozo",
   jobTitle: "Senior Full-Stack Engineer & AI Tech Lead",
-  worksFor: { "@type": "Organization", name: "Entel" },
+  worksFor: {
+    "@type": "OrganizationRole",
+    roleName: "AI Lead",
+    startDate: "2027-01",
+    worksFor: { "@type": "Organization", name: "BCP" },
+  },
   alumniOf: "Universidad Peruana de Ciencias Aplicadas",
   sameAs: [
     "https://www.linkedin.com/in/mathyu-cardozo-7325a51b5/",

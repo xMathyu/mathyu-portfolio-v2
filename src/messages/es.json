@@ -35,9 +35,9 @@
   },
   "About": {
     "eyebrow": "Sobre mí",
-    "manifesto": "Soy Senior Full-Stack Engineer con <em>más de 6 años</em> convirtiendo problemas complejos en productos en los que la gente confía. Los últimos tres años trabajé en remoto para empresas de EE.UU. — hoy lidero el equipo de IA en Entel, donde nuestra plataforma transcribe <em>cientos de miles de llamadas</em> cada día.",
+    "manifesto": "Soy Senior Full-Stack Engineer con <em>más de 6 años</em> convirtiendo problemas complejos en productos en los que la gente confía. Trabajé tres años en remoto para empresas de EE.UU. y, hasta diciembre de 2026, lideré el equipo de IA en Entel, donde nuestra plataforma transcribía <em>cientos de miles de llamadas</em> cada día. Desde enero de 2027, soy AI Lead en el BCP.",
     "photoAlt": "Retrato de Mathyu Cardozo",
-    "photoCaption": "AI Tech Lead en Entel",
+    "photoCaption": "AI Lead en el BCP",
     "pillarsTitle": "Lo que aporto a tu equipo",
     "pillars": {
       "ownership": {
@@ -136,7 +136,7 @@
   "CaseStudy": {
     "eyebrow": "Proyecto destacado",
     "title": "SinfonIA — cada llamada convertida en <em>insight</em>.",
-    "intro": "Como AI Tech Lead en Entel, lidero el equipo detrás de SinfonIA: una plataforma de speech-to-text y analítica que ayuda a los agentes de call center a mejorar, conversación tras conversación.",
+    "intro": "Como AI Tech Lead en Entel, lideré el equipo detrás de SinfonIA: una plataforma de speech-to-text y analítica que ayuda a los agentes de call center a mejorar, conversación tras conversación.",
     "live": "En vivo",
     "illustrative": "Interfaz ilustrativa",
     "film": {
@@ -203,12 +203,16 @@
     "description": "6+ años construyendo soluciones escalables en sectores de fintech, retail, telecomunicaciones e IA.",
     "present": "Presente",
     "current": "Actual",
+    "bcp": {
+      "position": "AI Lead",
+      "company": "BCP"
+    },
     "entel": {
       "position": "AI Tech Lead",
       "company": "Entel",
       "location": "Híbrido",
-      "description": "Liderando el desarrollo de SinfonIA, una plataforma impulsada por IA para transcribir cientos de miles de llamadas de audio diarias usando Whisper X, generando insights para mejorar el rendimiento de los agentes.",
-      "a1": "Liderando el equipo de IA de SinfonIA, procesando cientos de miles de archivos de audio diariamente",
+      "description": "Lideré el desarrollo de SinfonIA, una plataforma impulsada por IA para transcribir cientos de miles de llamadas de audio diarias usando Whisper X, generando insights para mejorar el rendimiento de los agentes.",
+      "a1": "Lideré el equipo de IA de SinfonIA, procesando cientos de miles de archivos de audio diariamente",
       "a2": "Implementé Whisper X para transcripción de voz a texto de alta precisión con detección de silencio",
       "a3": "Desarrollé motor de insights con IA para analizar el rendimiento de los agentes",
       "a4": "Logré una reducción de costos del 75% vs solución del proveedor anterior",

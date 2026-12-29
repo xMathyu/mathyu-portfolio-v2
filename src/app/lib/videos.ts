@@ -100,6 +100,7 @@ export const SCENES = {
   city: { clip: VIDEOS.stats.companies, level: 0.45 },
   calls: { clip: VIDEOS.stats.calls, level: 0.5 },
   code: { clip: VIDEOS.stack.backend, level: 0.5 },
+  "exp-bcp": { clip: VIDEOS.stats.companies, level: 0.45 },
   "exp-entel": { clip: VIDEOS.experience.entel, level: 0.38 },
   "exp-t309": { clip: VIDEOS.experience.t309, level: 0.4 },
   "exp-encora": { clip: VIDEOS.experience.encora, level: 0.4 },

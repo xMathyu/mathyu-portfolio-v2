@@ -8,7 +8,7 @@ import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/app/lib/gsap";
 import SectionHeading from "../ui/SectionHeading";
 import TechIcon from "../TechIcon";
 
-type ExperienceKey = "entel" | "t309" | "encora" | "serverli" | "mdp";
+type ExperienceKey = "bcp" | "entel" | "t309" | "encora" | "serverli" | "mdp";
 
 interface Experience {
   id: string;
@@ -18,16 +18,27 @@ interface Experience {
   isCurrent: boolean;
   achievementKeys: string[];
   technologies: string[];
-  companyLogo: string;
+  /** Without one, the tile shows the company name */
+  companyLogo?: string;
 }
 
 const experiences: Experience[] = [
   {
+    // Title, company and dates only: location, description and the lists show up once they are filled in
+    id: "exp-bcp",
+    key: "bcp",
+    startDate: "2027-01",
+    endDate: "",
+    isCurrent: true,
+    achievementKeys: [],
+    technologies: [],
+  },
+  {
     id: "exp-0",
     key: "entel",
     startDate: "2025-11",
-    endDate: "",
-    isCurrent: true,
+    endDate: "2026-12",
+    isCurrent: false,
     achievementKeys: ["a1", "a2", "a3", "a4", "a5"],
     technologies: ["Python", "FastAPI", "Whisper X", "AWS", "Lambda", "SQS", "OpenAI", "Next.js", "React", "ML", "NLP"],
     companyLogo: "/logos/entel-logo.png",
@@ -151,7 +162,7 @@ export default function ExperienceSection() {
   const current = experiences[active];
 
   return (
-    <section ref={root} id="experience" data-scene="exp-entel" className="relative py-28 sm:py-40">
+    <section ref={root} id="experience" data-scene="exp-bcp" className="relative py-28 sm:py-40">
       <div className="container-x">
         <SectionHeading
           index="04"
@@ -173,13 +184,19 @@ export default function ExperienceSection() {
               </div>
               <div key={current.id} className="mt-8 animate-[stage-in_0.7s_cubic-bezier(0.16,1,0.3,1)]">
                 <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-black/40 p-3 backdrop-blur-md">
-                  <Image
-                    src={current.companyLogo}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="h-full w-full object-contain"
-                  />
+                  {current.companyLogo ? (
+                    <Image
+                      src={current.companyLogo}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <span aria-hidden className="text-base font-semibold tracking-tight text-fg">
+                      {t(`${current.key}.company`)}
+                    </span>
+                  )}
                 </span>
                 <p className="mt-6 text-[clamp(2.5rem,4.4vw,4.5rem)] font-semibold leading-[0.95] tracking-tightest text-fg">
                   {t(`${current.key}.company`).split(" (")[0]}
@@ -213,13 +230,19 @@ export default function ExperienceSection() {
 
                 <div data-exp-reveal className="flex flex-wrap items-center gap-4">
                   <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-2">
-                    <Image
-                      src={exp.companyLogo}
-                      alt={t(`${exp.key}.company`)}
-                      width={40}
-                      height={40}
-                      className="h-full w-full object-contain"
-                    />
+                    {exp.companyLogo ? (
+                      <Image
+                        src={exp.companyLogo}
+                        alt={t(`${exp.key}.company`)}
+                        width={40}
+                        height={40}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <span aria-hidden className="text-[13px] font-semibold tracking-tight text-fg">
+                        {t(`${exp.key}.company`)}
+                      </span>
+                    )}
                   </span>
                   <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted">
                     {period(exp)}
@@ -243,36 +266,44 @@ export default function ExperienceSection() {
                   className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted"
                 >
                   <span className="font-medium text-fg/90">{t(`${exp.key}.company`)}</span>
-                  <span className="inline-flex items-center gap-1 text-sm text-subtle">
-                    <FiMapPin className="h-3.5 w-3.5" />
-                    {t(`${exp.key}.location`)}
-                  </span>
-                </p>
-                <p data-exp-reveal className="mt-6 max-w-3xl text-[17px] leading-relaxed text-muted">
-                  {t(`${exp.key}.description`)}
-                </p>
-
-                <ul className="mt-8 grid gap-x-10 gap-y-4 2xl:grid-cols-2">
-                  {exp.achievementKeys.map((a) => (
-                    <li
-                      key={a}
-                      data-exp-reveal
-                      className="flex gap-3 text-[15px] leading-relaxed text-fg/85"
-                    >
-                      <span className="bg-ai mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full" />
-                      {t(`${exp.key}.${a}`)}
-                    </li>
-                  ))}
-                </ul>
-
-                <div data-exp-reveal className="mt-8 flex flex-wrap gap-2">
-                  {exp.technologies.map((tech) => (
-                    <span key={tech} className="chip">
-                      <TechIcon technology={tech} size={12} />
-                      {tech}
+                  {t.has(`${exp.key}.location`) && (
+                    <span className="inline-flex items-center gap-1 text-sm text-subtle">
+                      <FiMapPin className="h-3.5 w-3.5" />
+                      {t(`${exp.key}.location`)}
                     </span>
-                  ))}
-                </div>
+                  )}
+                </p>
+                {t.has(`${exp.key}.description`) && (
+                  <p data-exp-reveal className="mt-6 max-w-3xl text-[17px] leading-relaxed text-muted">
+                    {t(`${exp.key}.description`)}
+                  </p>
+                )}
+
+                {exp.achievementKeys.length > 0 && (
+                  <ul className="mt-8 grid gap-x-10 gap-y-4 2xl:grid-cols-2">
+                    {exp.achievementKeys.map((a) => (
+                      <li
+                        key={a}
+                        data-exp-reveal
+                        className="flex gap-3 text-[15px] leading-relaxed text-fg/85"
+                      >
+                        <span className="bg-ai mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full" />
+                        {t(`${exp.key}.${a}`)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {exp.technologies.length > 0 && (
+                  <div data-exp-reveal className="mt-8 flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span key={tech} className="chip">
+                        <TechIcon technology={tech} size={12} />
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>
